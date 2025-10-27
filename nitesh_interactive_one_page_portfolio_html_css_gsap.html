@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nitesh Maganti · Manufacturing Engineer Portfolio</title>
+  <meta name="description" content="Interactive one‑page portfolio for Nitesh Maganti – Manufacturing Engineer. Built with GSAP & ScrollTrigger." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f13;           /* deep charcoal */
+      --panel:#0f141a;        /* card surface */
+      --ink:#e6eef7;          /* primary text */
+      --mute:#9bb0c8;         /* secondary text */
+      --brand:#69e6a6;        /* mint accent */
+      --brand-2:#7aa2ff;      /* blue accent */
+      --grid:#18202a;         /* background grid */
+      --line:#203042;         /* timeline line */
+      --chip:#0f1c26;         /* skill chip */
+      --ring: rgba(122,162,255,.25);
+      --radius: 22px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --maxw: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}
+    a{color:var(--brand)}
+    img{max-width:100%;display:block}
+
+    /* Global wrappers */
+    .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+    section{position:relative}
+
+    /* Subtle animated blueprint grid */
+    .grid-overlay{
+      position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.45;
+      background:
+        linear-gradient(var(--grid) 1px, transparent 1px) 0 0/ 60px 60px,
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/ 60px 60px;
+      mask: radial-gradient(ellipse at 50% 20%, #000 30%, transparent 70%);
+      animation: drift 40s linear infinite;
+    }
+    @keyframes drift{from{background-position:0 0,0 0} to{background-position:600px 0,0 600px}}
+
+    /* ---------- HERO ---------- */
+    .hero{
+      min-height: 100svh; display:grid; place-items:center; overflow:hidden;
+      background: radial-gradient(1200px 600px at 70% -10%, rgba(122,162,255,.12), transparent 60%),
+                  radial-gradient(900px 400px at 20% 120%, rgba(105,230,166,.12), transparent 60%);
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.0));
+      border:1px solid rgba(122,162,255,.18);
+      box-shadow: var(--shadow);
+      border-radius: clamp(18px, 3vw, 30px);
+      padding: clamp(22px, 5vw, 46px);
+      width: min(980px, 92vw);
+      position:relative; isolation:isolate; overflow:hidden;
+    }
+    .hero-card::before{
+      content:""; position:absolute; inset:-2px; border-radius:inherit; padding:2px; pointer-events:none; z-index:-1;
+      background: conic-gradient(from 180deg at 50% 50%, var(--brand), var(--brand-2), var(--brand));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; opacity:.25; filter: blur(6px);
+    }
+    .badge{display:inline-flex;gap:10px;align-items:center;padding:8px 12px;border-radius:100px;background:#0d1520;border:1px solid rgba(122,162,255,.25);color:var(--mute);font-size:.9rem}
+    .badge .dot{width:10px;height:10px;border-radius:50%;background:var(--brand-2);box-shadow:0 0 0 6px var(--ring)}
+    .hero h1{font-size:clamp(28px, 5vw, 58px);line-height:1.05;margin:.6rem 0 0;font-weight:800;letter-spacing:.3px}
+    .hero p.lead{color:var(--mute);font-size:clamp(16px, 2.2vw, 20px);max-width:70ch;margin:14px 0 24px}
+    .hero .cta{display:flex;flex-wrap:wrap;gap:14px}
+    .btn{--b:rgba(122,162,255,.35);display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;background:linear-gradient(180deg,#0f1624,#0b111a);border:1px solid var(--b);color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.3px;transform:translateZ(0)}
+    .btn:hover{box-shadow:0 8px 24px rgba(0,0,0,.45), 0 0 0 6px var(--ring)}
+    .btn.secondary{background:#0b121a;border-color:rgba(105,230,166,.35)}
+
+    /* ---------- TIMELINE ---------- */
+    .timeline{padding: clamp(60px, 8vw, 120px) 0; background:linear-gradient(180deg, transparent, rgba(255,255,255,.02));}
+    .timeline .h2{font-size: clamp(22px, 3.6vw, 36px);font-weight:800;margin:0 0 6px}
+    .timeline .sub{color:var(--mute);margin:0 0 30px}
+    .rail{position:relative;margin:60px 0}
+    .rail::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:2px;background:var(--line)}
+    .entry{position:relative;padding-left:70px;margin-bottom:36px}
+    .entry:last-child{margin-bottom:0}
+    .node{position:absolute;left:15px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--brand-2);box-shadow:0 0 0 8px var(--ring)}
+    .card{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .2s ease, border-color .2s}
+    .card:hover{transform:translateY(-2px);border-color:rgba(122,162,255,.3)}
+    .eyebrow{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:.92rem}
+    .eyebrow .pill{padding:3px 8px;border-radius:999px;background:rgba(122,162,255,.12);border:1px solid rgba(122,162,255,.25);color:#cfe0ff}
+    .role{font-weight:800;margin:6px 0 2px}
+    .place{color:#c4f3df}
+    .aside{color:var(--mute);font-family:"JetBrains Mono",monospace;font-size:.85rem}
+
+    /* ---------- SKILLS ---------- */
+    .skills{padding: clamp(60px, 8vw, 120px) 0}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .col-5{grid-column: span 5}
+    .col-7{grid-column: span 7}
+    .panel{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+    .skills h3{margin:0 0 8px;font-size: clamp(18px, 2.6vw, 26px)}
+    .chipset{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{background:var(--chip);border:1px solid rgba(122,162,255,.25);color:#cfe0ff;padding:10px 12px;border-radius:12px;font-weight:700;letter-spacing:.2px}
+    .meter{margin:14px 0 10px;height:10px;background:#0c141c;border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+    .bar{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2));}
+
+    /* ---------- PROJECTS ---------- */
+    .projects{padding: clamp(60px, 8vw, 120px) 0}
+    .cards{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .proj{grid-column: span 6; position:relative;overflow:hidden}
+    .proj .card{min-height:220px}
+    .proj h4{margin:4px 0 6px}
+    .proj p{color:var(--mute)}
+    .tagz{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .tag{font-size:.8rem;padding:4px 8px;border-radius:999px;border:1px solid rgba(122,162,255,.25);background:rgba(122,162,255,.08);color:#cfe0ff}
+    .proj .shine{position:absolute;inset:-100%;background:linear-gradient(60deg, transparent 40%, rgba(255,255,255,.18) 50%, transparent 60%);transform:rotate(5deg);opacity:0;pointer-events:none}
+    .proj:hover .shine{animation:shine 1200ms ease}
+    @keyframes shine{from{transform:translateX(-60%) rotate(5deg)} to{transform:translateX(60%) rotate(5deg)}}
+
+    /* ---------- CONTACT ---------- */
+    .contact{padding: clamp(60px, 8vw, 120px) 0; background:linear-gradient(180deg, rgba(255,255,255,.02), transparent)}
+    .contact .card{display:grid;gap:16px}
+    .contact .cta{gap:10px}
+
+    /* Footer */
+    footer{padding:28px 0;color:var(--mute);text-align:center;font-size:.95rem}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .col-5, .col-7{grid-column: 1 / -1}
+      .proj{grid-column: 1 / -1}
+      .rail::before{left:16px}
+      .entry{padding-left:58px}
+      .node{left:7px}
+    }
+
+    /* Reduce Motion Support */
+    @media (prefers-reduced-motion: reduce){
+      .grid-overlay{animation:none}
+      .proj .shine{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="home">
+    <div class="hero-card wrap">
+      <span class="badge" aria-label="Availability status">
+        <span class="dot" aria-hidden="true"></span>
+        Open to Internships & Early-Career Roles
+      </span>
+      <h1>
+        Hi, I’m <span style="color:var(--brand)">Nitesh Maganti</span> —
+        a manufacturing systems engineer who turns complex operations into
+        crisp, data‑driven flows.
+      </h1>
+      <p class="lead">
+        Graduate student (M.S. Manufacturing Systems, NJIT · GPA 4.0) with hands‑on experience in
+        procurement & operations. Skilled in lean, SPC, root‑cause, SAP S/4HANA (MM/WM), and data‑driven
+        decision making. Strong foundation in supply chain optimization, DFM, safety, and CAD/CAM (ANSYS,
+        Fusion 360). I love eliminating waste and elevating quality across the value stream.
+      </p>
+      <div class="cta">
+        <!-- Replace the href with your hosted resume pdf path -->
+        <a class="btn" href="#timeline" aria-label="See my experience">View Experience</a>
+        <a class="btn secondary" href="mailto:magantinitesh@gmail.com" aria-label="Email Nitesh">Email Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= TIMELINE ================= -->
+    <section class="timeline" id="timeline">
+      <div class="wrap">
+        <div class="h2">Experience Timeline</div>
+        <p class="sub">A quick tour of where I learned to obsess over seconds saved and defects avoided.</p>
+        <div class="rail">
+          <!-- TA -->
+          <article class="entry reveal">
+            <div class="node" aria-hidden="true"></div>
+            <div class="card">
+              <div class="eyebrow">
+                <span class="pill">Sep 2025 – Present</span>
+                <span class="aside">Newark, NJ</span>
+              </div>
+              <div class="role">Teaching Assistant — Work Measurement & Standards</div>
+              <div class="place">New Jersey Institute of Technology (NJIT)</div>
+              <ul>
+                <li>Led labs on work measurement (stopwatch timing, element breakdown, ratings, allowances) and built Excel tools to compute standard times.</li>
+                <li>Taught methods engineering (motion economy, therbligs, flow/process charts) and guided layout improvements.</li>
+                <li>Performed ergonomics & CTD assessments (dynamometer, tool evaluation, NIOSH lifting) with risk‑reducing recommendations.</li>
+                <li>Introduced human factors (Fitts’ Law, SDT, cognitive load) to improve accuracy and speed.</li>
+              </ul>
+            </div>
+          </article>
+          <!-- Fellowship -->
+          <article class="entry reveal">
+            <div class="node" aria-hidden="true"></div>
+            <div class="card">
+              <div class="eyebrow">
+                <span class="pill">Sep 2024 – Dec 2024</span>
+                <span class="aside">NJIT</span>
+              </div>
+              <div class="role">Fellow — Supply Chain Engineering</div>
+              <div class="place">Artificial Intelligence in Operations</div>
+              <ul>
+                <li>Analyzed AI applications across logistics, production scheduling, inventory control, and supplier performance.</li>
+                <li>Developed a technical report evaluating ML, predictive modeling, and optimization algorithms for efficiency and resource planning.</li>
+              </ul>
+            </div>
+          </article>
+          <!-- Procurement Intern -->
+          <article class="entry reveal">
+            <div class="node" aria-hidden="true"></div>
+            <div class="card">
+              <div class="eyebrow">
+                <span class="pill">May 2023 – Nov 2023</span>
+                <span class="aside">Ganapathi Engineering Works</span>
+              </div>
+              <div class="role">Procurement & Operations Intern</div>
+              <div class="place">Ganapathi Engineering Works</div>
+              <ul>
+                <li>Reviewed procurement plans and aligned material/service needs with project timelines in coordination with cross‑functional teams.</li>
+                <li>Issued RFQs and analyzed vendor quotes on cost, quality, and lead time to support sourcing decisions.</li>
+                <li>Created/processed POs; maintained accurate records for compliance and audit readiness.</li>
+                <li>Conducted time studies to identify bottlenecks and recommended improvements to enhance P2P efficiency.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="skills" id="skills">
+      <div class="wrap">
+        <div class="grid">
+          <div class="col-5">
+            <div class="panel reveal">
+              <h3>Core Toolkit</h3>
+              <div class="chipset">
+                <span class="chip">Project Management</span>
+                <span class="chip">Lean Manufacturing</span>
+                <span class="chip">Six Sigma</span>
+                <span class="chip">5S</span>
+                <span class="chip">Quality Engineering · SPC</span>
+                <span class="chip">Root Cause (RCCA)</span>
+                <span class="chip">Supply Chain Mgmt</span>
+                <span class="chip">DFM</span>
+                <span class="chip">Safety & Compliance</span>
+                <span class="chip">Leadership</span>
+              </div>
+              <h3 style="margin-top:18px">Tools</h3>
+              <div class="chipset">
+                <span class="chip">SAP S/4HANA · SAP MM/WM</span>
+                <span class="chip">Minitab</span>
+                <span class="chip">Excel · Power BI</span>
+                <span class="chip">ANSYS</span>
+                <span class="chip">Autodesk Fusion 360</span>
+                <span class="chip">CAD/CAM</span>
+                <span class="chip">Raspberry Pi · Arduino</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-7">
+            <div class="panel reveal">
+              <h3>Strength Meters</h3>
+              <p class="sub" style="margin:0 0 8px">Animated on scroll — just an estimate of what I practice most.</p>
+              <div aria-label="Process Improvement" class="meter"><div class="bar" data-pct="92"></div></div>
+              <small class="aside">Process Improvement</small>
+              <div aria-label="Quality Engineering" class="meter"><div class="bar" data-pct="86"></div></div>
+              <small class="aside">Quality Engineering</small>
+              <div aria-label="Supply Chain Analytics" class="meter"><div class="bar" data-pct="80"></div></div>
+              <small class="aside">Supply Chain Analytics</small>
+              <div aria-label="SAP · ERP" class="meter"><div class="bar" data-pct="78"></div></div>
+              <small class="aside">SAP · ERP</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="projects" id="projects">
+      <div class="wrap">
+        <div class="h2">Selected Projects</div>
+        <p class="sub">From the lab bench and shop floor to the data model.</p>
+        <div class="cards">
+          <!-- SAP WM Implementation -->
+          <article class="proj reveal">
+            <div class="card">
+              <div class="shine" aria-hidden="true"></div>
+              <h4>Implementation of SAP for Warehouse Management</h4>
+              <p>Executed an integrated WMS in SAP S/4HANA 2020 + Fiori 3.0 for a DC; configured and tested stock transport, goods issues/receipts, and transfer orders to optimize inventory tracking and logistics.</p>
+              <div class="tagz">
+                <span class="tag">SAP S/4HANA</span><span class="tag">WM</span><span class="tag">Logistics</span>
+              </div>
+            </div>
+          </article>
+          <!-- IoT Slow Cooker -->
+          <article class="proj reveal">
+            <div class="card">
+              <div class="shine" aria-hidden="true"></div>
+              <h4>Disruptive Design: IoT‑Enabled Slow Cooker</h4>
+              <p>Concepted remote control, adaptive cooking algorithms, and real‑time monitoring for convenience and energy efficiency.</p>
+              <div class="tagz">
+                <span class="tag">IoT</span><span class="tag">Embedded</span><span class="tag">Energy</span>
+              </div>
+            </div>
+          </article>
+          <!-- Rail Crack Detection -->
+          <article class="proj reveal">
+            <div class="card">
+              <div class="shine" aria-hidden="true"></div>
+              <h4>Detection of Cracks in Railway Tracks</h4>
+              <p>Built a Raspberry Pi/Arduino vision system with ML and high‑resolution sensors for real‑time crack detection and alerting to improve safety and maintenance.</p>
+              <div class="tagz">
+                <span class="tag">Computer Vision</span><span class="tag">Raspberry Pi</span><span class="tag">ML</span>
+              </div>
+            </div>
+          </article>
+          <!-- Onion Spoilage Detection -->
+          <article class="proj reveal">
+            <div class="card">
+              <div class="shine" aria-hidden="true"></div>
+              <h4>Onion Spoilage Detection in Cold Storage</h4>
+              <p>Designed a sensor‑driven system (NodeMCU) to monitor environmental conditions and trigger real‑time alerts pinpointing spoiled lots and locations.</p>
+              <div class="tagz">
+                <span class="tag">Sensors</span><span class="tag">IoT</span><span class="tag">Quality</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="card reveal">
+          <h3 style="margin:0">Let’s build smoother systems.</h3>
+          <p class="sub" style="margin:0">Ping me for manufacturing/process roles, supply chain analytics, or just to geek out about time studies.</p>
+          <div class="cta">
+            <a class="btn" href="mailto:magantinitesh@gmail.com">magantinitesh@gmail.com</a>
+            <button class="btn secondary" id="copyEmail" type="button" aria-live="polite">Copy Email</button>
+          </div>
+          <small class="aside">Based in Newark, NJ · Open to relocation</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Nitesh Maganti · Built with HTML · CSS · GSAP
+  </footer>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script>
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+
+    // Copy to clipboard
+    const copyBtn = document.getElementById('copyEmail');
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('magantinitesh@gmail.com');
+        copyBtn.textContent = 'Copied!';
+        setTimeout(()=> copyBtn.textContent = 'Copy Email', 1800);
+      } catch (e){
+        copyBtn.textContent = 'Press ⌘/Ctrl+C';
+      }
+    });
+
+    // Respect reduced-motion
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce){
+      gsap.registerPlugin(ScrollTrigger);
+
+      // HERO enter
+      gsap.from('.hero-card .badge', {y:20, opacity:0, duration:.6, ease:'power2.out'});
+      gsap.from('.hero-card h1', {y:18, opacity:0, duration:.7, delay:.05, ease:'power2.out'});
+      gsap.from('.hero-card .lead', {y:18, opacity:0, duration:.7, delay:.15, ease:'power2.out'});
+      gsap.from('.hero-card .cta', {y:18, opacity:0, duration:.7, delay:.25, ease:'power2.out'});
+
+      // Reveal utilities
+      document.querySelectorAll('.reveal').forEach((el,i)=>{
+        gsap.from(el, {
+          y: 26, opacity: 0, filter:'blur(6px)', duration: .7, ease:'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 80%' }
+        });
+      });
+
+      // Timeline pin + progress line draw
+      const rail = document.querySelector('.rail');
+      if (rail){
+        const entries = gsap.utils.toArray('.entry');
+        gsap.fromTo(rail, {opacity:0}, {opacity:1, duration:.4, scrollTrigger:{trigger:rail, start:'top 75%'}});
+        entries.forEach((entry, idx)=>{
+          const node = entry.querySelector('.node');
+          gsap.from(node, {scale:0, opacity:0, duration:.4, ease:'back.out(1.8)', scrollTrigger:{trigger:entry, start:'top 80%'}});
+        });
+      }
+
+      // Skill meters animate to data-pct
+      document.querySelectorAll('.bar').forEach(bar=>{
+        const pct = Number(bar.dataset.pct) || 70;
+        gsap.to(bar, { width: pct + '%', duration: 1.2, ease: 'power2.out',
+          scrollTrigger: { trigger: bar.parentElement, start: 'top 80%', toggleActions: 'play none none reset' }
+        });
+      });
+
+      // Project card hover tilt (subtle)
+      const projCards = gsap.utils.toArray('.proj .card');
+      projCards.forEach(card=>{
+        let rx=0, ry=0;
+        card.addEventListener('pointermove', e=>{
+          const r = card.getBoundingClientRect();
+          const cx = e.clientX - r.left; const cy = e.clientY - r.top;
+          rx = (cy / r.height - .5) * 6; // tilt range
+          ry = (cx / r.width - .5) * -8;
+          card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        card.addEventListener('pointerleave', ()=>{
+          card.style.transform = 'rotateX(0) rotateY(0)';
+        });
+      });
+    }
+  </script>
+</body>
+</html>
